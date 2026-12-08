@@ -25,4 +25,23 @@ class ApiV2{
 
         return httpPost($url,$params);
     }
+
+    /**
+     * for CSV export (e.g. queryOrderRecord outputType=CSV): signs and posts like call,
+     * streams the CSV into $filePath . '.part' without holding it in memory, then checks "#END,n" against the data rows;
+     * renamed to $filePath only when complete. A JSON error is returned in jsonBody and no file is created.
+     * A broken transfer does not throw, it returns complete=false. See httpPostCsvToFile for the returned array
+     *
+     * @param string $filePath full path of the CSV file, including the file name
+     */
+    function callCsvToFile($url,$params,$filePath){
+
+        $baseString = getBaseString($params);
+
+        $sign = getRSASign($baseString,$this->privateKey);
+
+        $params['sign'] = $sign;
+
+        return httpPostCsvToFile($url,$params,$filePath);
+    }
 }
