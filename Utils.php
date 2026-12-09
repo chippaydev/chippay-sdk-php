@@ -33,8 +33,8 @@ function httpPost($url, $data) {
         CURLOPT_URL => $url,
         CURLOPT_POST => 1,
         CURLOPT_RETURNTRANSFER => 1,
-        CURLOPT_SSL_VERIFYPEER => false,
-        CURLOPT_SSL_VERIFYHOST => false,
+        CURLOPT_SSL_VERIFYPEER => true,  // verify server certificate; set CURLOPT_CAINFO if a custom CA bundle is needed
+        CURLOPT_SSL_VERIFYHOST => 2,
         CURLOPT_POSTFIELDS => $jsonData,
         CURLOPT_HTTPHEADER => [
             'Content-Type: application/json; charset=utf-8',
@@ -91,8 +91,8 @@ function httpPostCsvToFile($url, $data, $filePath) {
         CURLOPT_URL => $url,
         CURLOPT_POST => 1,
         CURLOPT_FILE => $fp,
-        CURLOPT_SSL_VERIFYPEER => false,
-        CURLOPT_SSL_VERIFYHOST => false,
+        CURLOPT_SSL_VERIFYPEER => true,  // verify server certificate; set CURLOPT_CAINFO if a custom CA bundle is needed
+        CURLOPT_SSL_VERIFYHOST => 2,
         CURLOPT_POSTFIELDS => $jsonData,
         CURLOPT_CONNECTTIMEOUT => 10,
         CURLOPT_TIMEOUT => 660,
