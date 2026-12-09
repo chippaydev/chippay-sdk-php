@@ -129,7 +129,14 @@ function httpPostCsvToFile($url, $data, $filePath) {
             . ($result['message'] === null ? '' : '; ' . $result['message']);
     }
     if ($result['complete']) {
-        rename($partFile, $filePath);
+        if (!rename($partFile, $filePath)) {
+            // move failed (target is a directory, not writable, ...): keep the verified .part file
+            $err = error_get_last();
+            $result['complete'] = false;
+            $result['message'] = 'cannot move CSV to ' . $filePath . ($err ? ': ' . $err['message'] : '');
+            $result['filePath'] = $partFile;
+            return $result;
+        }
         $result['filePath'] = $filePath;
     } else {
         $result['filePath'] = $partFile;
